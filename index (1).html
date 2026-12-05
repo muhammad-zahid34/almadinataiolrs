@@ -58,8 +58,13 @@ label{font-size:12px;color:var(--mut);display:block;margin:8px 0 3px;font-weight
 </style>
 </head>
 <body>
+<div id="fatal" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99;background:#b5382c;color:#fff;padding:10px 14px;font:14px sans-serif;direction:ltr"></div>
+<script>
+window.addEventListener("error",function(e){var f=document.getElementById("fatal");f.style.display="block";f.textContent="Error: "+(e.message||"script failed")+" — check firebaseConfig / Firebase setup"});
+window.addEventListener("unhandledrejection",function(e){var f=document.getElementById("fatal");f.style.display="block";f.textContent="Error: "+((e.reason&&e.reason.message)||e.reason)});
+</script>
 
-<div id="login" class="login hide">
+<div id="login" class="login">
   <div class="lbox">
     <div class="logo slot"></div>
     <h2 data-t="shop"></h2>
@@ -131,7 +136,7 @@ label{font-size:12px;color:var(--mut);display:block;margin:8px 0 3px;font-weight
    Project settings → Your apps → Web app → "firebaseConfig")
    ===================================================================== */
 const firebaseConfig = {
-  apiKey: "AIzaSyAAusYZzBhHZw9CAFBWOoZheIJy6CyexjY",
+    apiKey: "AIzaSyAAusYZzBhHZw9CAFBWOoZheIJy6CyexjY",
   authDomain: "almadinatailors-c7f8a.firebaseapp.com",
   projectId: "almadinatailors-c7f8a",
   storageBucket: "almadinatailors-c7f8a.firebasestorage.app",
@@ -140,7 +145,7 @@ const firebaseConfig = {
 };
 /* STEP 2 – SHOP PICTURE (logo). Put your image file next to index.html
    (e.g. logo.jpg) and write its name here. Leave "" to show LOGO box. */
-const C:\Users\Muhammad Zahid\Desktop\nIAZ ALI = "";
+const ";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
