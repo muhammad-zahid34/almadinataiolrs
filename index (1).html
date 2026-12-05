@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Al-Madina Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10231d;--ink2:#1a3a30;--paper:#f7f3ea;--card:#fffdf8;--tx:#1b2420;--mut:#6d756f;--brass:#b98a2f;--brass2:#e3bd62;--bd:#e4dccb;--ok:#2f7d57;--bad:#b5382c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--tx);font-family:'DM Sans',system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+body.ur{font-family:'Noto Nastaliq Urdu','DM Sans',serif;line-height:2.1}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+body.ur h1,body.ur h2,body.ur h3{font-family:'Noto Nastaliq Urdu',serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.tape{height:14px;background:repeating-linear-gradient(90deg,var(--brass2) 0 1px,transparent 1px 8px),linear-gradient(var(--brass),var(--brass));background-blend-mode:normal;opacity:.9;position:relative}
+.tape{background:#e8c873 repeating-linear-gradient(90deg,#10231d 0 1px,transparent 1px 10px)}
+.hdr{background:var(--ink);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 20px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:60px;height:60px;border-radius:50%;border:2px solid var(--brass2);display:grid;place-items:center;font-size:10px;color:var(--brass2);overflow:hidden;flex:none;background:rgba(255,255,255,.05);text-align:center}
+.logo img{width:100%;height:100%;object-fit:cover}
+.hdr h1{font-size:24px;color:var(--brass2);letter-spacing:.3px}.hdr small{opacity:.7;font-size:12px}
+.sp{flex:1}
+.btn{background:var(--brass);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-weight:700;transition:.15s}
+.btn:hover{filter:brightness(1.08)}.btn.sm{padding:6px 12px;font-size:13px}
+.btn.ghost{background:transparent;border:1px solid var(--brass2);color:var(--brass2)}
+.btn.line{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.btn.red{background:var(--bad)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.st{background:var(--ink2);color:#fff;border-radius:12px;padding:16px;border:1px dashed var(--brass2);outline:3px solid var(--ink2);outline-offset:-1px}
+.st b{display:block;font:700 28px Fraunces,serif;color:var(--brass2)}.st span{font-size:12px;opacity:.8}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.bar>*{flex:1;min-width:150px}.bar .btn{flex:0 0 auto}
+input,select,textarea{background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass2);border-color:var(--brass)}
+.card{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--brass);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+body.ur .card{border-left:1px solid var(--bd);border-right:5px solid var(--brass)}
+.ph{width:72px;height:72px;border-radius:10px;background:var(--paper);border:1px dashed var(--brass);display:grid;place-items:center;font-size:22px;overflow:hidden;flex:none}
+.ph img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}.info h3{font-size:18px;margin-bottom:4px}.info p{margin:3px 0;color:var(--mut);font-size:13px}
+.tag{display:inline-block;padding:1px 10px;border-radius:20px;font:700 11px 'DM Sans',sans-serif;color:#fff;vertical-align:middle;margin:0 6px}
+.pending{background:#c07c0a}.stitching{background:#2a6fa8}.ready{background:var(--ok)}.delivered{background:#6b6b6b}
+.acts{display:flex;flex-direction:column;gap:6px}
+.modal{position:fixed;inset:0;background:rgba(10,20,16,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:20}.modal.on{display:flex}
+.box{background:var(--card);border-radius:16px;padding:20px;width:100%;max-width:660px;max-height:92vh;overflow:auto}
+.box h3{color:var(--ink);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{font-size:12px;color:var(--mut);display:block;margin:8px 0 3px;font-weight:500}
+.sec{font:700 13px 'DM Sans',sans-serif;color:var(--brass);margin:14px 0 2px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px dashed var(--bd);padding-bottom:4px}
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,var(--ink2),var(--ink));padding:16px}
+.lbox{background:var(--card);border-radius:18px;padding:30px 26px;width:100%;max-width:380px;text-align:center;border-top:6px solid var(--brass)}
+.lbox .logo{margin:-62px auto 10px;width:84px;height:84px;background:var(--ink);border-width:3px}
+.lbox h2{color:var(--ink);font-size:26px}.lbox p{color:var(--mut);font-size:13px;margin:4px 0 14px}
+.lbox input{margin:6px 0}.err{color:var(--bad);font-size:13px;min-height:20px;margin:4px 0}
+.hide{display:none!important}.note{font-size:12px;color:var(--mut);margin-top:12px}
+.empty{text-align:center;color:var(--mut);padding:40px;border:2px dashed var(--bd);border-radius:12px}
+.foot{text-align:center;color:var(--mut);font-size:12px;padding:22px 0 10px;direction:ltr;font-family:'DM Sans',sans-serif}
+.lbox .foot{padding:16px 0 0}
+</style>
+</head>
+<body>
+
+<div id="login" class="login hide">
+  <div class="lbox">
+    <div class="logo slot"></div>
+    <h2 data-t="shop"></h2>
+    <p data-t="loginSub"></p>
+    <input id="lu" type="email" autocomplete="username" data-p="email">
+    <input id="lp" type="password" autocomplete="current-password" data-p="pass">
+    <div class="err" id="lerr"></div>
+    <button class="btn" style="width:100%" id="lbtn" data-t="login"></button>
+    <div style="margin-top:12px"><button class="btn sm line" onclick="toggleLang()" data-t="lang"></button></div>
+    <div class="foot">Developed By Muhammad Zahid</div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="hdr">
+    <div class="logo slot"></div>
+    <div><h1 data-t="shop"></h1><small data-t="tag"></small></div>
+    <div class="sp"></div>
+    <button class="btn ghost sm" onclick="toggleLang()" data-t="lang"></button>
+    <button class="btn ghost sm" onclick="logout()" data-t="logout"></button>
+  </div>
+  <div class="tape"></div>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input id="q" data-p="search" oninput="render()">
+      <select id="fs" onchange="render()"></select>
+      <button class="btn" onclick="openForm()" data-t="newOrder"></button>
+    </div>
+    <div id="list"></div>
+    <div class="note" id="syncNote"></div>
+    <div class="foot">Developed By Muhammad Zahid</div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="ftitle"></h3>
+    <div style="display:flex;gap:14px;align-items:center">
+      <!-- ORDER PICTURE SLOT: shows the design photo chosen on the right -->
+      <div class="ph" id="photoBox" style="width:96px;height:96px"></div>
+      <div style="flex:1"><label data-t="photo"></label><input type="file" id="photoFile" accept="image/*" onchange="pickPhoto(this)"></div>
+    </div>
+    <div class="sec" data-t="cust"></div>
+    <div class="grid">
+      <div><label data-t="name"></label><input id="f_name"></div>
+      <div><label data-t="phone"></label><input id="f_phone" type="tel"></div>
+      <div><label data-t="type"></label><select id="f_type"></select></div>
+      <div><label data-t="cat"></label><select id="f_cat"></select></div>
+      <div><label data-t="qty"></label><input id="f_qty" type="number" min="1" value="1"></div>
+      <div><label data-t="delivery"></label><input id="f_date" type="date"></div>
+      <div><label data-t="price"></label><input id="f_price" type="number" min="0"></div>
+      <div><label data-t="advance"></label><input id="f_adv" type="number" min="0"></div>
+      <div><label data-t="status"></label><select id="f_status"></select></div>
+    </div>
+    <div class="sec" data-t="measure"></div>
+    <div class="grid" id="mgrid"></div>
+    <label data-t="notes"></label><textarea id="f_notes" rows="2"></textarea>
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end">
+      <button class="btn line" onclick="closeForm()" data-t="cancel"></button>
+      <button class="btn" id="saveBtn" onclick="saveOrder()" data-t="save"></button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+/* =====================================================================
+   STEP 1 – PASTE YOUR FIREBASE CONFIG HERE (from Firebase Console →
+   Project settings → Your apps → Web app → "firebaseConfig")
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyAAusYZzBhHZw9CAFBWOoZheIJy6CyexjY",
+  authDomain: "almadinatailors-c7f8a.firebaseapp.com",
+  projectId: "almadinatailors-c7f8a",
+  storageBucket: "almadinatailors-c7f8a.firebasestorage.app",
+  messagingSenderId: "223795212550",
+  appId: "1:223795212550:web:40fb6be71ab15a7358ae87"
+};
+/* STEP 2 – SHOP PICTURE (logo). Put your image file next to index.html
+   (e.g. logo.jpg) and write its name here. Leave "" to show LOGO box. */
+const C:\Users\Muhammad Zahid\Desktop\nIAZ ALI = "";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const T={
+ en:{shop:"Al-Madina Fashion",tag:"Ladies, Gents & Boutique Style Center",logout:"Logout",newOrder:"+ New Order",search:"Search name / phone…",all:"All statuses",
+  cust:"Order details",name:"Customer name",phone:"Phone",type:"Garment",cat:"For",qty:"Quantity",delivery:"Delivery date",price:"Total price (Rs)",advance:"Advance (Rs)",status:"Status",
+  measure:"Measurements (inches) / ناپ",notes:"Notes / design details",photo:"Design picture",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",
+  pending:"Pending",stitching:"Stitching",ready:"Ready",delivered:"Delivered",gents:"Gents",ladies:"Ladies",kids:"Kids",
+  suit:"Shalwar Kameez",waist:"Waistcoat",kurta:"Kurta",pant:"Pant / Trouser",shirt:"Shirt",bout:"Boutique dress",coat:"Coat / Suit",other:"Other",
+  length:"Length",chest:"Chest",shoulder:"Shoulder",sleeve:"Sleeve",neck:"Neck",waistm:"Waist",hip:"Hip",trouser:"Trouser length",
+  total:"Total orders",pend:"In progress",rdy:"Ready",bal:"Balance due (Rs)",due:"Due",balance:"Balance",empty:"No orders yet. Tap “New Order”.",confirm:"Tap again to delete",
+  login:"Login",email:"Email",pass:"Password",loginSub:"Authorised access only",wrong:"Wrong email or password",net:"Network error, try again",
+  live:"✔ Live – saved online & synced on all devices",lang:"اردو"},
+ ur:{shop:"المدینہ فیشن",tag:"لیڈیز، جینٹس اینڈ بوتیک اسٹائل سینٹر",logout:"لاگ آؤٹ",newOrder:"+ نیا آرڈر",search:"نام / فون تلاش کریں…",all:"تمام حالتیں",
+  cust:"آرڈر کی تفصیل",name:"گاہک کا نام",phone:"فون نمبر",type:"لباس",cat:"برائے",qty:"تعداد",delivery:"ڈیلیوری کی تاریخ",price:"کل قیمت (روپے)",advance:"ایڈوانس (روپے)",status:"حالت",
+  measure:"ناپ (انچ) / Measurements",notes:"نوٹس / ڈیزائن کی تفصیل",photo:"ڈیزائن کی تصویر",save:"محفوظ کریں",cancel:"منسوخ",edit:"ترمیم",del:"حذف",
+  pending:"زیرِ التوا",stitching:"سلائی جاری",ready:"تیار",delivered:"ڈیلیور ہو گیا",gents:"جینٹس",ladies:"لیڈیز",kids:"بچے",
+  suit:"شلوار قمیض",waist:"واسکٹ",kurta:"کرتا",pant:"پینٹ / پتلون",shirt:"شرٹ",bout:"بوتیک ڈریس",coat:"کوٹ / سوٹ",other:"دیگر",
+  length:"لمبائی",chest:"چھاتی",shoulder:"کندھا",sleeve:"آستین",neck:"گلا",waistm:"کمر",hip:"ہپ",trouser:"شلوار کی لمبائی",
+  total:"کل آرڈرز",pend:"جاری",rdy:"تیار",bal:"بقایا رقم (روپے)",due:"ڈیلیوری",balance:"بقایا",empty:"ابھی کوئی آرڈر نہیں۔ “نیا آرڈر” دبائیں۔",confirm:"حذف کے لیے دوبارہ دبائیں",
+  login:"لاگ ان",email:"ای میل",pass:"پاس ورڈ",loginSub:"صرف مجاز رسائی",wrong:"ای میل یا پاس ورڈ غلط ہے",net:"نیٹ ورک کا مسئلہ، دوبارہ کوشش کریں",
+  live:"✔ لائیو – آن لائن محفوظ اور تمام ڈیوائسز پر",lang:"English"}};
+const TYPES=["suit","waist","kurta","pant","shirt","bout","coat","other"],CATS=["gents","ladies","kids"],STAT=["pending","stitching","ready","delivered"],
+ MEAS=["length","chest","shoulder","sleeve","neck","waistm","hip","trouser"];
+let lang=localStorage.getItem("lang")||"en",orders=[],photo="",editId=null,delArm=null,unsub=null;
+const t=k=>T[lang][k]||k,$=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app);
+const fs=initializeFirestore(app,{localCache:persistentLocalCache()});   // keeps data safe even offline
+const col=collection(fs,"orders");
+
+onAuthStateChanged(auth,u=>{
+  $("login").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);
+  if(unsub){unsub();unsub=null}
+  if(u)unsub=onSnapshot(col,s=>{orders=s.docs.map(d=>({...d.data(),id:d.id}));render()});
+  applyLang();
+});
+$("lbtn").onclick=async()=>{
+  $("lerr").textContent="";
+  try{await signInWithEmailAndPassword(auth,$("lu").value.trim(),$("lp").value)}
+  catch(e){$("lerr").textContent=(e.code||"").includes("network")?t("net"):t("wrong")}
+};
+$("lp").onkeydown=e=>{if(e.key==="Enter")$("lbtn").click()};
+window.logout=()=>signOut(auth);
+
+window.toggleLang=()=>{lang=lang==="en"?"ur":"en";localStorage.setItem("lang",lang);applyLang()};
+function fill(sel,arr){const v=sel.value;sel.innerHTML=arr.map(k=>`<option value="${k}">${t(k)}</option>`).join("");if(v)sel.value=v}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ur"?"rtl":"ltr";document.body.classList.toggle("ur",lang==="ur");
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t(e.dataset.p));
+  document.querySelectorAll(".slot").forEach(e=>e.innerHTML=SHOP_IMAGE?`<img src="${esc(SHOP_IMAGE)}" alt="">`:(lang==="ur"?"لوگو":"LOGO"));
+  const f=$("fs"),v=f.value;f.innerHTML=`<option value="">${t("all")}</option>`+STAT.map(s=>`<option value="${s}">${t(s)}</option>`).join("");f.value=v;
+  fill($("f_type"),TYPES);fill($("f_cat"),CATS);fill($("f_status"),STAT);
+  const m=getM();$("mgrid").innerHTML=MEAS.map(k=>`<div><label>${T.en[k]} (${T.ur[k]})</label><input data-m="${k}" type="number" step="0.25" value="${esc(m[k]??"")}"></div>`).join("");
+  $("syncNote").textContent=t("live");render();
+}
+function getM(){const o={};document.querySelectorAll("[data-m]").forEach(e=>{if(e.value!=="")o[e.dataset.m]=e.value});return o}
+
+function render(){
+  const q=$("q").value.toLowerCase(),f=$("fs").value,bal=o=>Math.max(0,(+o.price||0)-(+o.advance||0));
+  $("stats").innerHTML=[[orders.length,t("total")],[orders.filter(o=>o.status==="pending"||o.status==="stitching").length,t("pend")],
+   [orders.filter(o=>o.status==="ready").length,t("rdy")],[orders.filter(o=>o.status!=="delivered").reduce((a,o)=>a+bal(o),0).toLocaleString(),t("bal")]]
+   .map(s=>`<div class="st"><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join("");
+  const l=orders.filter(o=>(!f||o.status===f)&&(!q||(o.name||"").toLowerCase().includes(q)||(o.phone||"").includes(q))).sort((a,b)=>(a.date||"9").localeCompare(b.date||"9"));
+  $("list").innerHTML=l.length?l.map(o=>`<div class="card"><div class="ph">${o.photo?`<img src="${esc(o.photo)}" alt="">`:"🧵"}</div>
+   <div class="info"><h3>${esc(o.name)}<span class="tag ${esc(o.status)}">${t(o.status||"pending")}</span></h3>
+   <p>${t(o.type)} × ${esc(o.qty||1)} · ${t(o.cat)} · 📞 ${esc(o.phone)}</p>
+   <p>${t("due")}: ${esc(o.date||"-")} · Rs ${(+o.price||0).toLocaleString()} · ${t("balance")}: Rs ${bal(o).toLocaleString()}</p>${o.notes?`<p>${esc(o.notes)}</p>`:""}</div>
+   <div class="acts"><button class="btn sm" data-e="${esc(o.id)}">${t("edit")}</button><button class="btn sm red" data-d="${esc(o.id)}">${t("del")}</button></div></div>`).join(""):`<div class="empty">${t("empty")}</div>`;
+}
+$("list").onclick=async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.e)return openForm(b.dataset.e);
+  const id=b.dataset.d;if(!id)return;
+  if(delArm!==id){delArm=id;b.textContent=t("confirm");setTimeout(()=>{if(delArm===id){delArm=null;render()}},3000);return}
+  delArm=null;await deleteDoc(doc(fs,"orders",id));
+};
+
+function setPhoto(u){photo=u||"";$("photoBox").innerHTML=u?`<img src="${esc(u)}" alt="">`:"📷"}
+window.openForm=id=>{
+  editId=id||null;const o=orders.find(x=>x.id===id)||{};
+  $("ftitle").textContent=id?t("edit"):t("newOrder").replace("+ ","");
+  $("f_name").value=o.name||"";$("f_phone").value=o.phone||"";$("f_type").value=o.type||"suit";$("f_cat").value=o.cat||"gents";$("f_qty").value=o.qty||1;
+  $("f_date").value=o.date||"";$("f_price").value=o.price??"";$("f_adv").value=o.advance??"";$("f_status").value=o.status||"pending";$("f_notes").value=o.notes||"";
+  $("photoFile").value="";document.querySelectorAll("[data-m]").forEach(e=>e.value=(o.measure||{})[e.dataset.m]??"");setPhoto(o.photo);$("modal").classList.add("on");
+};
+window.closeForm=()=>$("modal").classList.remove("on");
+$("modal").onclick=e=>{if(e.target.id==="modal")closeForm()};
+// picture is shrunk (~600px) and stored inside the order, so no paid Firebase Storage is needed
+window.pickPhoto=inp=>{const f=inp.files[0];if(!f)return;const r=new FileReader(),img=new Image();
+  r.onload=()=>{img.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,600/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;
+   c.getContext("2d").drawImage(img,0,0,c.width,c.height);setPhoto(c.toDataURL("image/jpeg",.65))};img.src=r.result};r.readAsDataURL(f)};
+window.saveOrder=async()=>{
+  const name=$("f_name").value.trim();if(!name){$("f_name").focus();return}
+  const id=editId||("o"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),old=orders.find(x=>x.id===id)||{};
+  const o={name,phone:$("f_phone").value.trim(),type:$("f_type").value,cat:$("f_cat").value,qty:+$("f_qty").value||1,date:$("f_date").value,
+   price:+$("f_price").value||0,advance:+$("f_adv").value||0,status:$("f_status").value,notes:$("f_notes").value.trim(),measure:getM(),photo,created:old.created||Date.now()};
+  const b=$("saveBtn");b.disabled=true;
+  try{await setDoc(doc(fs,"orders",id),o);closeForm()}catch(e){alert("Save failed: "+e.message)}
+  b.disabled=false;
+};
+</script>
+</body>
+</html>
